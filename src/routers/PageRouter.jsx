@@ -1,0 +1,34 @@
+import { createBrowserRouter } from "react-router";
+import MainLayout from "../layouts/MainLayout";
+import Homepage from "../pages/Home/Homepage";
+import ProductPage from "../pages/Product/ProductPage";
+import CategoryPage from "../pages/Categories/CategoryPage";
+import { productLoader } from "../dataMode/productLoader";
+
+const pageRouter = createBrowserRouter([
+    {
+        path:"/",
+        element:<MainLayout/>,
+        children:[
+            {
+                index: true,
+                element:<Homepage/>
+            },
+            {
+                path:"home",
+                element:<Homepage/>
+            },
+            {
+                path:"products/category?/:catName?",
+                loader:productLoader,
+                Component: ProductPage
+            },
+            {
+                path:"categories",
+                Component:CategoryPage
+            }
+        ]
+    }
+])
+
+export default pageRouter
