@@ -4,6 +4,8 @@ import Homepage from "../pages/Home/Homepage";
 import ProductPage from "../pages/Product/ProductPage";
 import CategoryPage from "../pages/Categories/CategoryPage";
 import { productLoader } from "../dataMode/productLoader";
+import SingleProductPage from "../pages/Product/singleProduct/SingleProductPage";
+import { singleProductLoader } from "../dataMode/singleproductLoader";
 
 const pageRouter = createBrowserRouter([
     {
@@ -21,7 +23,13 @@ const pageRouter = createBrowserRouter([
             {
                 path:"products/category?/:catName?",
                 loader:productLoader,
-                Component: ProductPage
+                Component: ProductPage,
+            },
+            
+            {
+                path:"single-product/:pid",
+                loader:singleProductLoader,
+                Component:SingleProductPage
             },
             {
                 path:"categories",

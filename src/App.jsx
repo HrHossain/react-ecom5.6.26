@@ -7,7 +7,10 @@ import { queryClient } from "./lib/queryClient"
 
 const App = () => {
   return (
+   
+    // for tanstack query
     <QueryClientProvider client={queryClient}>
+      {/* react data mode router */}
     <RouterProvider  router={pageRouter}/>
     </QueryClientProvider>
   )

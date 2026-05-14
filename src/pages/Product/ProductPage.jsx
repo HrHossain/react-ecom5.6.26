@@ -2,13 +2,16 @@ import { useState } from 'react'
 import SortDropdown from './components/SortDropdown'
 import FilterSidebarContent from './components/FilterSidebarContent';
 import ProductCard from './components/ProductCard';
-import { useLoaderData, useSearchParams } from 'react-router';
+import { useLoaderData, useNavigate, useSearchParams } from 'react-router';
 import Pagination from './components/Pagination';
+import Search from './components/Search';
 
 const ProductPage = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const {products,total} = useLoaderData()
    const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+   
   const updateFilter = (updates) => {
   const params = new URLSearchParams(
     searchParams
@@ -16,6 +19,7 @@ const ProductPage = () => {
 
   Object.entries(updates).forEach(
     ([key, value]) => {
+
       if (
         value !== undefined &&
         value !== null &&
@@ -27,8 +31,16 @@ const ProductPage = () => {
       }
     }
   );
+   const pathname =
+    params.get("q")
+      ? "/products/search"
+      : "/products";
 
-  setSearchParams(params);
+  navigate({
+    pathname,
+    search: params.toString(),
+  });
+  
 };
 
   const handleSortChange = (sortBy, order) => {
@@ -42,9 +54,9 @@ const ProductPage = () => {
   return (
    <div className="min-h-screen bg-(--bg)  transition-colors duration-300">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
+        <Search onSearch = {updateFilter}/>
         {/* Mobile Filter Toggle */}
-        <div className="flex items-center justify-between  mb-6 ">
+        <div className="flex md:hidden items-center justify-between  mb-6 ">
           <button 
             onClick={() => setSidebarOpen(!isSidebarOpen)}
             className="flex items-center gap-2 px-4 py-2 bg-(--bg) border border-(--text) text-(--text) rounded-lg  "

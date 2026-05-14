@@ -1,12 +1,13 @@
 
 import { HiOutlineShoppingBag, HiStar, HiOutlineHeart } from 'react-icons/hi';
+import { Link } from 'react-router';
 
 const ProductCard = ({ product }) => {
-  // Calculate original price if discount exists
+  
   const originalPrice = (product.price / (1 - product.discountPercentage / 100)).toFixed(2);
 
   return (
-    <div className="group relative bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:cursor-pointer">
+    <Link to={`/single-product/${product.id}`} className="group relative bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:cursor-pointer">
       
       {/* Image & Badges Area */}
       <div className="relative aspect-[4/5] overflow-hidden bg-gray-100 dark:bg-gray-900">
@@ -75,7 +76,7 @@ const ProductCard = ({ product }) => {
           </button>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
