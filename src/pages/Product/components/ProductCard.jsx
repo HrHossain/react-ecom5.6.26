@@ -1,16 +1,16 @@
 
 import { HiOutlineShoppingBag, HiStar, HiOutlineHeart } from 'react-icons/hi';
 import { Link } from 'react-router';
+import useCart from '../../../hooks/useCart';
+import { priceCalculate } from '../../../helpers/priceCalculate';
 
 const ProductCard = ({ product }) => {
-  
-  const originalPrice = (product.price / (1 - product.discountPercentage / 100)).toFixed(2);
-
+  const {addToCart} = useCart()
   return (
     <Link to={`/single-product/${product.id}`} className="group relative bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:cursor-pointer">
       
       {/* Image & Badges Area */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-gray-100 dark:bg-gray-900">
+      <div className="relative aspect-4/5 overflow-hidden bg-gray-100 dark:bg-gray-900">
         <img 
           src={product.thumbnail} 
           alt={product.title}
@@ -64,15 +64,19 @@ const ProductCard = ({ product }) => {
         <div className="flex items-center justify-between mt-auto">
           <div className="flex flex-col">
             {product.discountPercentage > 0 && (
-              <span className="text-xs text-gray-400 line-through">${originalPrice}</span>
+              <span className="text-xs text-gray-400 line-through">${priceCalculate(product)}</span>
             )}
             <span className="text-2xl font-black text-gray-900 dark:text-white">
               ${product.price}
             </span>
           </div>
           
-          <button className="p-3 bg-indigo-600 hover:bg-indigo-700 dark:bg-violet-600 dark:hover:bg-violet-700 text-white rounded-xl shadow-lg shadow-indigo-200 dark:shadow-none transition-all active:scale-95">
-            <HiOutlineShoppingBag className="w-6 h-6" />
+          <button onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              addToCart(product)
+            }} className="p-3 bg-indigo-600 hover:bg-indigo-700 dark:bg-violet-600 dark:hover:bg-violet-700 text-white rounded-xl shadow-lg shadow-indigo-200 dark:shadow-none transition-all active:scale-95">
+                  <HiOutlineShoppingBag className="w-6 h-6" />
           </button>
         </div>
       </div>

@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
 import { useLoaderData,Link } from 'react-router';
 import SingleProductCard from './components/SingleProductCard';
 
 
 const SingleProductPage = () => {
  const product = useLoaderData()
- 
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">

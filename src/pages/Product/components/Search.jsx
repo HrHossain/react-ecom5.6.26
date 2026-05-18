@@ -4,7 +4,7 @@ import { useDebounce } from '../../../hooks/useDebounce'
 const Search = ({onSearch}) => {
 
     const [search,setSearch] = useState('')
-    const debounceValue = useDebounce(search,3000)
+    const debounceValue = useDebounce(search,1000)
     if(debounceValue){
         onSearch({q:debounceValue})
     }

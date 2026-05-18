@@ -1,9 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HiMinus, HiOutlineRefresh, HiOutlineShieldCheck, HiOutlineTruck, HiPlus, HiStar } from 'react-icons/hi';
+import useCart from '../../../../hooks/useCart';
+import { priceCalculate } from '../../../../helpers/priceCalculate';
 
 const SingleProductCard = ({product}) => {
-    const [quantity, setQuantity] = useState(1);
-    const originalPrice = (product.price / (1 - product.discountPercentage / 100)).toFixed(2);
+    const {cartItems , addToCartBySinglePage} = useCart()
+    const cartExist = cartItems.find(
+      cart => cart.id === product.id
+    )
+
+const [quantity,setQuantity] = useState(cartExist?.quantity || 1)
+
+    const incrementQuantity = () => {
+    const { id } = product;
+    if (!id) return;
+    const updated = quantity + 1 
+    setQuantity(updated);
+    
+
+};
+
+    const decrementQuantity = () =>{
+        const {id} = product
+        if(!id) return;
+        const updated = quantity > 0 ? quantity - 1 : 0
+        setQuantity(updated)  
+}
+
+   
+    const handleAddToCart = () =>{
+      addToCartBySinglePage({...product,quantity})
+      return;
+    }
   return (
     <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-start">
           
@@ -42,7 +70,7 @@ const SingleProductCard = ({product}) => {
               <h2 className="sr-only">Product information</h2>
               <div className="flex items-center gap-4">
                 <p className="text-3xl text-gray-900 dark:text-white font-bold">${product.price}</p>
-                <p className="text-lg text-gray-500 line-through">${originalPrice}</p>
+                <p className="text-lg text-gray-500 line-through">${priceCalculate(product)}</p>
                 <span className="text-sm font-bold text-violet-600 dark:text-violet-400">
                   {product.discountPercentage}% OFF
                 </span>
@@ -70,21 +98,21 @@ const SingleProductCard = ({product}) => {
             <div className="mt-8 flex items-center gap-6">
               <div className="flex items-center border border-gray-300 dark:border-gray-700 rounded-lg">
                 <button 
-                  onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                  onClick={decrementQuantity}
                   className="p-3 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-violet-400"
                 >
                   <HiMinus className="h-5 w-5" />
                 </button>
                 <span className="px-4 font-bold text-gray-900 dark:text-white">{quantity}</span>
                 <button 
-                  onClick={() => setQuantity(q => q + 1)}
+                  onClick={incrementQuantity}
                   className="p-3 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-violet-400"
                 >
                   <HiPlus className="h-5 w-5" />
                 </button>
               </div>
               
-              <button className="flex-1 bg-indigo-600 dark:bg-violet-600 text-white py-4 px-8 rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-indigo-200 dark:shadow-none">
+              <button onClick={handleAddToCart} className="flex-1 bg-indigo-600 dark:bg-violet-600 text-white py-4 px-8 rounded-xl font-bold hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-indigo-200 dark:shadow-none">
                 Add to Cart
               </button>
             </div>

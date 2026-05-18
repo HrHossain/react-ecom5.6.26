@@ -6,6 +6,7 @@ import CategoryPage from "../pages/Categories/CategoryPage";
 import { productLoader } from "../dataMode/productLoader";
 import SingleProductPage from "../pages/Product/singleProduct/SingleProductPage";
 import { singleProductLoader } from "../dataMode/singleproductLoader";
+import AllCartsPage from "../pages/cart/AllCartsPage";
 
 const pageRouter = createBrowserRouter([
     {
@@ -34,6 +35,10 @@ const pageRouter = createBrowserRouter([
             {
                 path:"categories",
                 Component:CategoryPage
+            },
+            {
+                path:"cart",
+                Component:AllCartsPage
             }
         ]
     }

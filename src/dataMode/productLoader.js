@@ -44,12 +44,11 @@ if (search) {
   basePath = "products";
 }
   
-  // ফাইনাল নিরাপদ URL
   const safeEndpoint = `${basePath}?${apiParams.toString()}`;
-  // ৪. TanStack Query ensureQueryData
   return await queryClient.ensureQueryData({
     queryKey,
     queryFn: () => fetchProducts(safeEndpoint),
     staleTime: 1000 * 60 * 5, 
+    placeholderData: (previousData) => previousData
   });
 };

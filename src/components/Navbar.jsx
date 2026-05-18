@@ -1,10 +1,13 @@
 import { useState} from 'react';
 import { HiOutlineShoppingBag, HiOutlineUser, HiMenu, HiX, HiSun, HiMoon } from 'react-icons/hi';
 import useTheme from '../hooks/useTheme';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import useCart from '../hooks/useCart';
 
 
 const Navbar = () => {
+  const navigate = useNavigate()
+  const {totalItems} = useCart()
   const [isMenuOpen, setIsMenuOpen] = useState(false);
  const {theme , setTheme} = useTheme()
   return (
@@ -43,14 +46,11 @@ const Navbar = () => {
               { theme === "dark" ? <HiSun onClick={()=>setTheme("light")} className="w-6 h-6" /> : <HiMoon onClick={()=>setTheme("dark")} className="w-6 h-6 text-(--text)" />}
             </button>
 
-            {/* <button className="hidden sm:block p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition">
-              <HiOutlineSearch className="w-6 h-6" />
-            </button> */}
 
-            <button className="p-2 text-black-600 dark:text-gray-300  hover:bg-gray-400 rounded-full transition relative">
+            <button onClick={()=> navigate("cart")} className="p-2 text-black-600 dark:text-gray-300  hover:bg-gray-400 rounded-full transition relative">
               <HiOutlineShoppingBag className="w-6 h-6 text-(--text)" />
               <span className="absolute top-1 right-1 bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
-                3
+                {totalItems}
               </span>
             </button>
 
