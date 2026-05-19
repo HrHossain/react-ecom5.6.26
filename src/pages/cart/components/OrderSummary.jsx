@@ -1,6 +1,7 @@
 import { HiShoppingBag } from 'react-icons/hi'
-
+import { useNavigate } from 'react-router'
 const OrderSummary = ({carts}) => {
+    const navigation = useNavigate()
    const subtotal = carts.reduce((acc,item)=>acc + (item.quantity * item.price),0)
   
   return (
@@ -40,7 +41,7 @@ const OrderSummary = ({carts}) => {
               </div>
             </div>
 
-            <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-4 rounded-xl mt-6 transition-all duration-200 shadow-lg shadow-indigo-600/20 active:scale-[0.98]">
+            <button onClick={() => navigation("/invoice")} className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-4 rounded-xl mt-6 transition-all duration-200 shadow-lg shadow-indigo-600/20 active:scale-[0.98]">
               Proceed to Checkout
             </button>
             

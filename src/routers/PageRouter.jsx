@@ -7,6 +7,7 @@ import { productLoader } from "../dataMode/productLoader";
 import SingleProductPage from "../pages/Product/singleProduct/SingleProductPage";
 import { singleProductLoader } from "../dataMode/singleproductLoader";
 import AllCartsPage from "../pages/cart/AllCartsPage";
+import InvoicePage from "../pages/invoice/InvoicePage";
 
 const pageRouter = createBrowserRouter([
     {
@@ -39,6 +40,10 @@ const pageRouter = createBrowserRouter([
             {
                 path:"cart",
                 Component:AllCartsPage
+            },
+            {
+                path:"invoice",
+                Component:InvoicePage
             }
         ]
     }
