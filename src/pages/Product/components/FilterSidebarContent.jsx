@@ -37,7 +37,7 @@ if(isLoading){
 
         {
           categories.length > 0 ? categories.map(cat=>(
-             <div className='space-y-2 p-2  bg-(--bg) hover:bg-gray-200'  key={cat}>
+             <div className='space-y-2 p-2  bg-(--bg) hover:bg-gray-600 text-(--text)'  key={cat}>
             <Link to={`/products/category/${cat}`}  className={(cat === categoryparams) ? "text-blue-600 font-bold" : "text-(--text)" }>{cat}</Link>
             
             </div>
