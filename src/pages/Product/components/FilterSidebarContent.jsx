@@ -29,16 +29,16 @@ if(isLoading){
                  scrollbar-
                  space-y-8 transition-colors duration-300">
     <div className="[direction:ltr] pl-4">
-      <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white mb-4">Categories <span className="text-bold italic text-red-600 border rounded-full p-1">{categories.length}</span></h3>
+      <h3 className="text-sm font-bold uppercase tracking-wider text-(--text)  mb-4">Categories <span className="text-bold italic text-red-600 border rounded-full p-1">{categories.length}</span></h3>
       <div className="space-y-2">
-        <p className="text-gray-600 dark:text-gray-400">
-            Showing all products in <span className="font-bold text-gray-900 dark:text-white">"{catName}"</span></p>
+        <p className="text-(--text) ">
+            Showing all products in <span className="font-bold text-(--text)">"{catName}"</span></p>
             <hr className="border-gray-500" />
 
         {
           categories.length > 0 ? categories.map(cat=>(
-             <div className='space-y-2 p-2  bg-gray-900 hover:bg-gray-800'  key={cat}>
-            <Link to={`/products/category/${cat}`}  className={(cat === categoryparams) ? "text-blue-800" : "text-(--text)" }>{cat}</Link>
+             <div className='space-y-2 p-2  bg-(--bg) hover:bg-gray-200'  key={cat}>
+            <Link to={`/products/category/${cat}`}  className={(cat === categoryparams) ? "text-blue-600 font-bold" : "text-(--text)" }>{cat}</Link>
             
             </div>
           )) : null

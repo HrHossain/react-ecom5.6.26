@@ -21,10 +21,10 @@ export default function AllCartsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-slate-100 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+    <div className="min-h-screen bg-(--bg) text-(--text) py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl font-extrabold tracking-tight mb-8 flex items-center gap-3">
-          Shopping Cart <span className="text-sm font-normal text-gray-500 bg-gray-200 dark:bg-zinc-800 px-3 py-1 rounded-full">{cartItems.length} Items</span>
+          Shopping Cart <span className="text-sm font-normal text-(--bg) bg-(--text)  px-3 py-1 rounded-full">{cartItems.length} Items</span>
         </h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

@@ -19,8 +19,8 @@ const SortDropdown = ({ onSortChange }) => {
 
   return (
     <div className="relative group inline-block">
-      <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-white transition bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-        Sort by: <span className="text-gray-900 dark:text-white font-bold">{selectedLabel}</span>
+      <button className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-(--text) hover:text-indigo-600  transition bg-(--bg) border border-gray-200 dark:border-gray-700 rounded-lg">
+        Sort by: <span className="text-(--text) font-bold">{selectedLabel}</span>
        
       </button>
 
@@ -31,7 +31,7 @@ const SortDropdown = ({ onSortChange }) => {
             <button
               key={index}
               onClick={() => handleSort(option)}
-              className="w-full text-left px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+              className="w-full text-left px-4 py-2.5 text-sm text-(--text)  hover:bg-indigo-50 hover:font-bold transition"
             >
               {option.label}
             </button>

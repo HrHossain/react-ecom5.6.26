@@ -14,7 +14,7 @@ const Search = ({onSearch}) => {
                class="flex items-center gap-2.5 px-3 py-2  bg-transparent  outline-none border-b border-b-amber-200">
                <label for="brand-search" class="sr-only">Search product</label>
                <input value={search} onChange={(e)=>setSearch(e.target.value)} type="search" id="search" name="search" placeholder="Search product"
-                  class="text-xl text-slate-900 dark:text-slate-50 w-full outline-none" />
+                  class="text-xl text-(--text)  w-full outline-none" />
 
                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192.904 192.904" class="size-4 fill-slate-400 ml-auto" aria-hidden="true">
                      <path
